@@ -15,8 +15,10 @@ jobs:
     outputs:
       tag: ${{ steps.tag.outputs.tag }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Checkout SHA-256 repository
+        shell: bash
+        run: |
+          git clone --depth=1 --branch "${{ github.ref_name }}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
 
       - name: Compute release tag
         id: tag
@@ -48,8 +50,10 @@ jobs:
             platform: windows
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Checkout SHA-256 repository
+        shell: bash
+        run: |
+          git clone --depth=1 --branch "${{ github.ref_name }}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
